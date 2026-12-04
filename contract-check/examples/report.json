@@ -1,0 +1,41 @@
+{
+  "column_changes": [
+    {
+      "after": {
+        "required": false,
+        "type": "number"
+      },
+      "before": {
+        "required": true,
+        "type": "integer"
+      },
+      "column": "quantity"
+    },
+    {
+      "after": {
+        "required": true,
+        "type": "string"
+      },
+      "before": null,
+      "column": "region"
+    }
+  ],
+  "format": "mycelium.flat-contract-comparison/1",
+  "option_changes": [
+    {
+      "after": true,
+      "before": false,
+      "option": "trim_strings"
+    }
+  ],
+  "previous_contract_sha256": "d7776dfca8c647e08aaf8fd6751f2a203037ac1caff9cd9aa89cf24ed3dfc548",
+  "proposed_contract_sha256": "3e3995c077e8726769d24d5dd1374ea79b6b54b2c8cedfae9b377d595354fe43",
+  "review_reasons": [
+    "exact_csv_header_changed",
+    "new_presence_requirements",
+    "output_presence_guarantee_relaxed",
+    "field_type_changed",
+    "processing_behavior_changed"
+  ],
+  "status": "review_required"
+}

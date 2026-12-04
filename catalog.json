@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "provider": "ZigZadz Ventures LLC",
+  "inquiry": "https://zigzadz-ventures.pages.dev/contact",
+  "services": [
+    {"id":"mycelium.contract-check","access":"offline-cli","inputs":"Two flat data contract descriptions","output":"Semantic comparison report","entrypoint":"contract-check/contract_check.py"},
+    {"id":"zigzadz.data-refinery","access":"operator-reviewed evaluation","inputs":"Typed JSON records and field contract","output":"Normalized records, row errors and receipt","mcp_tool":"nectar_refine"},
+    {"id":"zigzadz.data-quality","access":"operator-reviewed evaluation","inputs":"Typed JSON records and quality contract","output":"Quality measurements and receipt","mcp_tool":"nectar_data_quality"}
+  ],
+  "distribution":{"sdk":"mycelium-public-sdk-1.0.2.zip","mcp":"mycelium_public_mcp-1.0.3-py3-none-any.whl"}
+}
