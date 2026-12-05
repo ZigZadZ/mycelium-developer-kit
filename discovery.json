@@ -1,0 +1,94 @@
+{
+  "schema_version": 2,
+  "provider": "ZigZadz Ventures LLC",
+  "distribution": {
+    "repository": "https://github.com/ZigZadZ/mycelium-developer-kit",
+    "released_commit": "3dc16dd5641dec177266d88fff1c2078297b913a",
+    "catalog": "catalog.json",
+    "sdk": "mycelium-public-sdk-1.0.2.zip",
+    "mcp": "mycelium_public_mcp-1.0.3-py3-none-any.whl"
+  },
+  "inquiry": {
+    "url": "https://zigzadz-ventures.pages.dev/contact",
+    "mode": "voluntary_operator_review",
+    "fields": [
+      "service",
+      "input format",
+      "approximate volume",
+      "acceptance checks",
+      "frequency",
+      "handling constraints"
+    ],
+    "send_records_or_secrets": false
+  },
+  "services": [
+    {
+      "id": "mycelium.contract-check",
+      "state": "offline",
+      "entry": "contract-check/contract_check.py",
+      "example": "contract-check/examples/report.json",
+      "inputs": "Two flat data contracts",
+      "outputs": "Semantic comparison report"
+    },
+    {
+      "id": "zigzadz.data-refinery",
+      "state": "evaluation_on_request",
+      "mcp_tool": "nectar_refine",
+      "receipt_schemas": [
+        "zigzadz.nectar.value/1",
+        "zigzadz.nectar.value/2"
+      ],
+      "inputs": "Typed JSON records and field contract",
+      "outputs": "Normalized records, row errors and receipt"
+    },
+    {
+      "id": "zigzadz.data-quality",
+      "state": "evaluation_on_request",
+      "mcp_tool": "nectar_data_quality",
+      "receipt_schemas": [
+        "zigzadz.nectar.value/1",
+        "zigzadz.nectar.value/2"
+      ],
+      "inputs": "Refinery payload and quality acceptance thresholds",
+      "outputs": "Quality measurements and receipt"
+    }
+  ],
+  "evaluation": {
+    "provisioned_origin": null,
+    "origin_requirement": "operator-approved trusted HTTPS DNS origin for the distributed SDK and MCP",
+    "authorization": "named, expiring one-use evaluation grant",
+    "max_records": 100,
+    "max_canonical_json_bytes": 65536,
+    "billable": false,
+    "retry_after_uncertain_result": "ask operator to reconcile the original attempt",
+    "transports": [
+      {
+        "kind": "local_mcp",
+        "transport": "stdio",
+        "tools": [
+          "nectar_refine",
+          "nectar_data_quality"
+        ],
+        "network_access": "the local MCP process calls the privately approved origin"
+      },
+      {
+        "kind": "private_https",
+        "interface_version": "1.0.0",
+        "content_type": "application/json",
+        "receipt_header": "ZigZadz-Evaluation-Receipt",
+        "routes": {
+          "catalog": "GET /v1/catalog",
+          "assess": "POST /v1/evaluation",
+          "refinery": "POST /v1/refine",
+          "quality": "POST /v1/data-quality"
+        }
+      }
+    ]
+  },
+  "paid_service": {
+    "state": "separate_reviewed_agreement",
+    "self_serve_execution": false,
+    "recurring_requires_separate_agreement": true,
+    "request": "https://zigzadz-ventures.pages.dev/contact"
+  }
+}

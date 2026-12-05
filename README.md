@@ -1,5 +1,7 @@
 # Mycelium developer kit
 
+Use the [machine-readable discovery document](discovery.json) to select an integration. See [Evaluate Mycelium](EVALUATE.md) for the path from an offline check to a reviewed trial and repeat service.
+
 Check a supplier's schema before import, validate and normalize a sample of records, or measure data quality without returning a transformed batch. Start with the synthetic examples. A private evaluation uses one scoped grant issued by ZigZadz Ventures LLC after a voluntary inquiry.
 
 | Tool | Input | Result |

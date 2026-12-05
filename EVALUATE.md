@@ -1,0 +1,9 @@
+# Evaluate Mycelium on a sample
+
+Compare two versions of a supplier contract offline first. Follow the README to run Contract Check, verify the SDK sample receipts and list the MCP tools without credentials. Use [discovery.json](discovery.json) and the existing catalog for service selection. The discovery document describes access requirements for an integration. It provides no executable public endpoint.
+
+To request a free private NECTAR evaluation, send a voluntary inquiry with the service you want, input format, approximate volume, expected checks, frequency and handling constraints. Keep rows, credentials and sensitive documents in your own environment until the operator agrees on a protected exchange. [ZigZadz business contact](https://zigzadz-ventures.pages.dev/contact)
+
+Once the operator confirms scope and availability, agree on a rights-cleared sample and explicit acceptance checks. Refinery returns normalized rows, rejections and a receipt. Data Quality returns measurements and the receipt without returning a transformed batch. The operator supplies the endpoint, approved client and one-use evaluation grant through a protected channel. The public SDK and MCP wheels use an approved HTTPS DNS origin. Run catalog and assess before making the one authorized execution. Use at most 100 records and 65,536 canonical JSON bytes, subject to the operator's scope. Verify the receipt against your exact request and output. If the response is lost, ask the operator to reconcile the attempt before retrying.
+
+If the sample meets your checks, ask for a separately quoted and funded production batch. Include the agreed input contract, expected volume, turnaround, acceptance criteria, handling requirements and whether you want repeat service. Request recurring service through the same contact route. Recurring work requires a separate agreement on cadence, price, funding, schema changes and cancellation.
